@@ -296,3 +296,145 @@ th,td{border:1px solid #999;padding:8px;text-align:left}
 .home-button:hover {
     background-color: #0056b3;
 }
+
+
+/* ---------- Quiz Review Page ---------- */
+
+.quiz-review-page {
+    background: #f4f6f9;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+.quiz-review-page .quiz-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+.quiz-review-page h1 {
+    color: #1f4e79;
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.quiz-review-page .quiz-container > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Individual question cards */
+
+.quiz-review-page .review-card {
+    background: #ffffff;
+    border: 1px solid #e0e5eb;
+    border-left: 6px solid #1f4e79;
+    border-radius: 10px;
+    padding: 24px;
+    margin: 22px 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.quiz-review-page .review-card:has(.answer-correct) {
+    border-left-color: #28a745;
+}
+
+.quiz-review-page .review-card:has(.answer-wrong) {
+    border-left-color: #dc3545;
+}
+
+.quiz-review-page .review-card h3 {
+    color: #1f4e79;
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+/* Correct and incorrect status */
+
+.quiz-review-page .answer-correct,
+.quiz-review-page .answer-wrong {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.quiz-review-page .answer-correct {
+    color: #176b32;
+    background: #e4f6e9;
+}
+
+.quiz-review-page .answer-wrong {
+    color: #b42332;
+    background: #fde8e9;
+}
+
+/* Answer details */
+
+.quiz-review-page .review-card p {
+    line-height: 1.7;
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+.quiz-review-page .review-card p strong {
+    color: #333;
+}
+
+/* Explanation section */
+
+.quiz-review-page .review-explanation {
+    background: #eef5fc;
+    border-left: 4px solid #1f4e79;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 18px !important;
+    color: #34495e;
+}
+
+/* Navigation buttons */
+
+.quiz-review-page .form-actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.quiz-review-page .retake-button,
+.quiz-review-page .home-button {
+    padding: 12px 22px;
+    margin: 8px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .quiz-review-page .quiz-container {
+        padding: 20px 14px;
+    }
+
+    .quiz-review-page h1 {
+        font-size: 25px;
+    }
+
+    .quiz-review-page .review-card {
+        padding: 17px;
+    }
+
+    .quiz-review-page .review-card h3 {
+        font-size: 17px;
+    }
+
+    .quiz-review-page .retake-button,
+    .quiz-review-page .home-button {
+        display: block;
+        margin: 12px 0;
+    }
+}

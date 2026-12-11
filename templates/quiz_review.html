@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Review Answers</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="quiz-review-page">
+
+<main class="quiz-container">
+
+    <h1>Review Your Answers</h1>
+    <p>Check your responses and understand the correct answers.</p>
+
+    {% for result in results %}
+        <div class="review-card">
+
+            <h3>{{ loop.index }}. {{ result.question }}</h3>
+
+            {% if result.is_correct %}
+                <p class="answer-correct">✓ Correct answer!</p>
+            {% else %}
+                <p class="answer-wrong">✗ Incorrect answer</p>
+            {% endif %}
+
+            <p>
+                <strong>Your response:</strong>
+                {% if result.selected is not none %}
+                    {{ result.options[result.selected] }}
+                {% else %}
+                    Not answered
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Correct answer:</strong>
+                {{ result.options[result.correct_answer] }}
+            </p>
+
+            {% if result.explanation %}
+                <p class="review-explanation">
+                    <strong>Explanation:</strong>
+                    {{ result.explanation }}
+                </p>
+            {% endif %}
+
+        </div>
+    {% endfor %}
+
+    <div class="form-actions">
+        <a href="{{ url_for('home') }}" class="home-button">
+            Back to Home
+        </a>
+
+        <a href="{{ url_for('show_quiz', course=course) }}"
+           class="retake-button">
+            Retake Quiz
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>

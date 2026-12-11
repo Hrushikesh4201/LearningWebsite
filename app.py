@@ -878,6 +878,7 @@ PRACTICE["mspowerpoint"] = PRACTICE["ms_powerpoint"]
 PRACTICE["msword"] = PRACTICE["ms_word"]
 # Process submitted answers and calculate score
 @app.route("/quiz/<course>/submit", methods=["POST"])
+
 def submit_quiz(course):
     questions = QUIZZES.get(course)
 
@@ -891,7 +892,6 @@ def submit_quiz(course):
     for q in questions:
         selected = request.form.get(q["id"])
 
-        # Validate the submitted option index
         valid_selection = (
             selected is not None
             and selected.isdigit()
@@ -920,11 +920,13 @@ def submit_quiz(course):
     total = len(questions)
     percentage = correct_count / total * 100 if total else 0
 
-    # Keep the latest result for this course in the session
     session[f"quiz_{course}"] = {
         "percentage": percentage,
         "wrong_units": sorted(wrong_units)
     }
+
+    # Save answers for the separate review page
+    session[f"quiz_review_{course}"] = results
 
     return render_template(
         "quiz_result.html",
@@ -932,13 +934,23 @@ def submit_quiz(course):
         score=correct_count,
         total=total,
         percentage=percentage,
-        results=results,
         needs_practice=percentage < 40,
         passed=percentage >= 40
     )
 
 
+@app.route("/quiz/<course>/review")
+def review_quiz(course):
+    results = session.get(f"quiz_review_{course}")
 
+    if results is None:
+        return redirect(url_for("show_quiz", course=course))
+
+    return render_template(
+        "quiz_review.html",
+        course=course,
+        results=results
+    )
 # Home Page
 @app.route("/")
 def home():

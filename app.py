@@ -3,6 +3,12 @@ from flask import Flask, render_template, request, session, redirect, url_for
 app = Flask(__name__)
 app.secret_key = "replace-with-a-random-secret"
 
+@app.route("/service-worker.js")
+def service_worker():
+    response = app.send_static_file("service-worker.js")
+    response.headers["Service-Worker-Allowed"] = "/"
+    return response
+
 QUIZZES = {
     "computer_fundamentals": [
         {

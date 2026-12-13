@@ -18,24 +18,33 @@
         </p>
 
         {% if practice_by_unit %}
-            {% for unit, questions in practice_by_unit.items() %}
-                <section class="practice-unit">
-                    <h2>{{ unit }}</h2>
+            {% for performance in unit_performance %}
+                {% set questions = practice_by_unit.get(performance.unit, []) %}
 
-                    {% for q in questions %}
-                        <div class="quiz-question">
-                            <p>
-                                <strong>{{ loop.index }}. {{ q.question }}</strong>
-                            </p>
+                {% if questions %}
+                    <section class="practice-unit">
+                        <h2>{{ performance.unit }}</h2>
 
-                            <details>
-                                <summary>Show Answer</summary>
-                                <p><strong>Answer:</strong> {{ q.answer }}</p>
-                                <p>{{ q.explanation }}</p>
-                            </details>
-                        </div>
-                    {% endfor %}
-                </section>
+                        <p class="failure-rate">
+                            Failure Rate: {{ performance.failure_percentage }}%
+                            ({{ performance.wrong }} out of {{ performance.total }} incorrect)
+                        </p>
+
+                        {% for q in questions %}
+                            <div class="quiz-question">
+                                <p>
+                                    <strong>{{ loop.index }}. {{ q.question }}</strong>
+                                </p>
+
+                                <details>
+                                    <summary>Show Answer</summary>
+                                    <p><strong>Answer:</strong> {{ q.answer }}</p>
+                                    <p>{{ q.explanation }}</p>
+                                </details>
+                            </div>
+                        {% endfor %}
+                    </section>
+                {% endif %}
             {% endfor %}
         {% else %}
             <p>
@@ -43,7 +52,8 @@
             </p>
         {% endif %}
 
-        <a href="{{ url_for('show_quiz', course=course) }}">
+        <a href="{{ url_for('show_quiz', course=course) }}"
+           class="retake-button">
             Try the Quiz Again
         </a>
     </main>

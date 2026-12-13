@@ -20,6 +20,19 @@
             <a href="/">Home</a>
             <a href="/courses">Courses</a>
             <a href="/contact">Contact</a>
+              <button type="button" style="
+    display: inline-block;
+    background: #1f4e79;
+    color: white;
+    padding: 12px 35px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    " onclick="window.location.href='{{ url_for('logout') }}'">
+    Logout
+</button>
         </nav>
 
         <button onclick="toggleDarkMode()" id="darkBtn">
@@ -46,8 +59,37 @@
             Explore Courses
         </a>
 
+        <a href="{{ url_for('student_progress') }}" class="button">
+            Student Progress
+        </a>
     </section>
 
+    <section class="content student-progress">
+
+        <h2>Welcome, {{ student_name }}!</h2>
+        <h3>Your Learning Progress</h3>
+
+        <div class="info">
+
+            <div class="card">
+                <h3>Average Score</h3>
+                <p>{{ progress.average_score }}%</p>
+            </div>
+
+            <div class="card">
+                <h3>Highest Score</h3>
+                <p>{{ progress.highest_score }}%</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Attempts</h3>
+                <p>{{ progress.total_attempts }}</p>
+            </div>
+
+        </div>
+
+
+</section>
     <section class="info">
 
         <div class="card">

@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Progress</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Student Progress</h1>
+    <p>Welcome, {{ student_name }}</p>
+    <nav> <a href="/">Home</a> </nav>
+</header>
+
+
+
+<section class="content">
+    <h2>Your Learning Progress</h2>
+
+    <div class="progress-stats">
+        <div class="card">
+            <h3>Average Score</h3>
+            <p>{{ progress.average_score }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Highest Score</h3>
+            <p>{{ progress.highest_score }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Quizzes</h3>
+            <p>{{ progress.total_attempts }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="content quiz-history">
+    <h2>My Quiz History</h2>
+
+    {% if quiz_history %}
+        <p>
+            Showing {{ (page - 1) * 15 + 1 }} -
+            {{ (page - 1) * 15 + quiz_history|length }}
+            of {{ total_records }} records
+        </p>
+
+        <div class="history-table-container">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Score</th>
+                        <th>Percentage</th>
+                        <th>Attempt Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for attempt in quiz_history %}
+                    <tr>
+                        <td>{{ attempt.course.replace('_', ' ').title() }}</td>
+                        <td>{{ attempt.score }}/{{ attempt.total_questions }}</td>
+                        <td>{{ "%.1f"|format(attempt.percentage) }}%</td>
+                        <td>{{ attempt.attempted_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+
+            {% if page > 1 %}
+                <a href="{{ url_for('student_progress', page=page-1) }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            <span>Page {{ page }} of {{ total_pages }}</span>
+
+            {% if page < total_pages %}
+                <a href="{{ url_for('student_progress', page=page+1) }}">
+                    Next
+                </a>
+            {% endif %}
+
+        </div>
+
+    {% else %}
+        <p>You haven't attempted any quizzes yet.</p>
+    {% endif %}
+</section>
+
+</body>
+</html>
